@@ -1,0 +1,1912 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Okay, My Turn Clothing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --red: #e53e3e;
+            --gray-100: #f7f7f7;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --gray-900: #171717;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 10px 16px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .announcement-bar span {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .header.scrolled {
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex: 1;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 22px;
+            color: var(--black);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--black);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .logo {
+            flex: 1;
+            text-align: center;
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: var(--black);
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .logo-accent {
+            display: block;
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 5px;
+            color: var(--gray-500);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .header-icon {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: var(--black);
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .header-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--red);
+            color: var(--white);
+            font-size: 10px;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            max-height: 900px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            z-index: 1;
+        }
+
+        .hero-pattern {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            opacity: 0.05;
+            background-image: 
+                radial-gradient(circle at 25% 25%, white 1px, transparent 1px),
+                radial-gradient(circle at 75% 75%, white 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .hero-image-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: 
+                linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.5) 100%);
+        }
+
+        .hero-lifestyle {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900"><defs><linearGradient id="g1" x1="0%25" y1="0%25" x2="100%25" y2="100%25"><stop offset="0%25" style="stop-color:%23111;stop-opacity:1"/><stop offset="50%25" style="stop-color:%23222;stop-opacity:1"/><stop offset="100%25" style="stop-color:%23111;stop-opacity:1"/></linearGradient></defs><rect fill="url(%23g1)" width="1400" height="900"/><text x="700" y="300" text-anchor="middle" font-family="sans-serif" font-size="180" fill="%23ffffff08" font-weight="900">OMT</text><text x="700" y="500" text-anchor="middle" font-family="sans-serif" font-size="180" fill="%23ffffff05" font-weight="900">OMT</text><text x="700" y="700" text-anchor="middle" font-family="sans-serif" font-size="180" fill="%23ffffff03" font-weight="900">OMT</text></svg>') center/cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: var(--white);
+            padding: 0 24px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 24px;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+        }
+
+        .hero-title {
+            font-size: clamp(48px, 10vw, 120px);
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 0.95;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+        }
+
+        .hero-title .outline {
+            -webkit-text-stroke: 2px white;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--white);
+            color: var(--black);
+            text-decoration: none;
+            padding: 18px 48px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.8s forwards;
+        }
+
+        .hero-cta:hover {
+            background: var(--black);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .hero-cta i {
+            transition: transform 0.3s;
+        }
+
+        .hero-cta:hover i {
+            transform: translateX(4px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            color: var(--white);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            opacity: 0.5;
+            animation: bounce 2s ease infinite;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, white, transparent);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-tag {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gray-400);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .section-line {
+            width: 60px;
+            height: 3px;
+            background: var(--black);
+            margin: 24px auto 0;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .product-card {
+            position: relative;
+            cursor: pointer;
+            group: true;
+        }
+
+        .product-image {
+            position: relative;
+            aspect-ratio: 3/4;
+            background: var(--gray-100);
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .product-image-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .product-card:hover .product-image-inner {
+            transform: scale(1.05);
+        }
+
+        .product-placeholder {
+            font-size: 48px;
+            color: var(--gray-300);
+        }
+
+        .sale-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--red);
+            color: var(--white);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 6px 12px;
+            text-transform: uppercase;
+            z-index: 5;
+        }
+
+        .new-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--black);
+            color: var(--white);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 6px 12px;
+            text-transform: uppercase;
+            z-index: 5;
+        }
+
+        .quick-add {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 14px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            z-index: 5;
+        }
+
+        .product-card:hover .quick-add {
+            transform: translateY(0);
+        }
+
+        .product-colors {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid var(--gray-300);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .color-dot:hover {
+            transform: scale(1.3);
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .price-current {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .price-original {
+            font-size: 13px;
+            color: var(--gray-400);
+            text-decoration: line-through;
+        }
+
+        .price-save {
+            font-size: 11px;
+            color: var(--red);
+            font-weight: 600;
+        }
+
+        /* Custom Section */
+        .custom-section {
+            padding: 0 24px;
+            max-width: 1400px;
+            margin: 0 auto 80px;
+        }
+
+        .custom-banner {
+            background: var(--black);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 500px;
+            overflow: hidden;
+        }
+
+        .custom-content {
+            padding: 64px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .custom-tag {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--red);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .custom-title {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .custom-desc {
+            font-size: 15px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+            margin-bottom: 40px;
+            max-width: 420px;
+        }
+
+        .custom-features {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .custom-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .custom-feature i {
+            color: var(--red);
+            font-size: 16px;
+        }
+
+        .custom-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--white);
+            color: var(--black);
+            text-decoration: none;
+            padding: 16px 40px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+        }
+
+        .custom-cta:hover {
+            background: var(--red);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .custom-visual {
+            background: var(--gray-900);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mockup-container {
+            position: relative;
+            width: 280px;
+            height: 340px;
+        }
+
+        .tshirt-mockup {
+            width: 280px;
+            height: 340px;
+            background: var(--gray-800);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 2px dashed var(--gray-600);
+        }
+
+        .tshirt-icon {
+            font-size: 80px;
+            color: var(--gray-600);
+            margin-bottom: 16px;
+        }
+
+        .mockup-text {
+            font-size: 12px;
+            color: var(--gray-500);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .design-tools {
+            position: absolute;
+            right: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .tool-btn {
+            width: 44px;
+            height: 44px;
+            background: var(--gray-800);
+            border: 1px solid var(--gray-700);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tool-btn:hover {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        .color-palette {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .palette-color {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .palette-color:hover {
+            transform: scale(1.2);
+            border-color: white;
+        }
+
+        /* Matching Sets */
+        .sets-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .set-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .set-image {
+            aspect-ratio: 3/4;
+            background: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.6s;
+        }
+
+        .set-card:hover .set-image {
+            transform: scale(1.02);
+        }
+
+        .set-items {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 40px;
+            color: var(--gray-300);
+        }
+
+        .set-plus {
+            font-size: 24px;
+            color: var(--gray-400);
+            font-weight: 300;
+        }
+
+        .set-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 32px 24px 24px;
+            color: var(--white);
+        }
+
+        .set-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .set-price {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .set-save {
+            display: inline-block;
+            background: var(--red);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            margin-top: 8px;
+            text-transform: uppercase;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background: var(--gray-100);
+            padding: 80px 0;
+        }
+
+        .reviews-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .reviews-slider {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .reviews-track {
+            display: flex;
+            gap: 24px;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: grab;
+        }
+
+        .reviews-track:active {
+            cursor: grabbing;
+        }
+
+        .review-card {
+            min-width: 380px;
+            background: var(--white);
+            padding: 40px;
+            flex-shrink: 0;
+            border: 1px solid var(--gray-200);
+            transition: transform 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 20px;
+        }
+
+        .review-stars i {
+            color: #fbbf24;
+            font-size: 14px;
+        }
+
+        .review-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--gray-600);
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .review-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--black);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .review-name {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .review-verified {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            color: var(--gray-400);
+            margin-top: 2px;
+        }
+
+        .review-verified i {
+            color: #22c55e;
+            font-size: 12px;
+        }
+
+        .review-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .review-nav-btn {
+            width: 48px;
+            height: 48px;
+            background: var(--white);
+            border: 2px solid var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .review-nav-btn:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* Newsletter Strip */
+        .newsletter-strip {
+            background: var(--white);
+            padding: 60px 24px;
+            border-top: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .newsletter-inner {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .newsletter-title {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .newsletter-desc {
+            font-size: 14px;
+            color: var(--gray-500);
+            margin-bottom: 32px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 16px 20px;
+            border: 2px solid var(--black);
+            border-right: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--red);
+        }
+
+        .newsletter-btn {
+            padding: 16px 32px;
+            background: var(--black);
+            color: var(--white);
+            border: 2px solid var(--black);
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .newsletter-btn:hover {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 80px 24px 40px;
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 64px;
+        }
+
+        .footer-brand .logo-footer {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--gray-500);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gray-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: var(--white);
+            color: var(--black);
+            border-color: var(--white);
+        }
+
+        .footer-col h4 {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: var(--gray-500);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--gray-800);
+            padding-top: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-copyright {
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .payment-icon {
+            width: 48px;
+            height: 30px;
+            background: var(--gray-800);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--gray-400);
+            letter-spacing: 0.5px;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            z-index: 2000;
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 48px;
+        }
+
+        .mobile-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .mobile-menu nav a {
+            display: block;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--black);
+            text-decoration: none;
+            padding: 16px 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        /* Cart Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--black);
+            color: var(--white);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 3000;
+            transform: translateY(120%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+        }
+
+        .toast i {
+            color: #22c55e;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .sets-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .header-inner {
+                padding: 12px 16px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .product-name {
+                font-size: 12px;
+            }
+
+            .price-current {
+                font-size: 13px;
+            }
+
+            .custom-banner {
+                grid-template-columns: 1fr;
+            }
+
+            .custom-content {
+                padding: 40px 24px;
+            }
+
+            .custom-visual {
+                min-height: 300px;
+            }
+
+            .sets-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .review-card {
+                min-width: 300px;
+                padding: 28px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-input {
+                border-right: 2px solid var(--black);
+                border-bottom: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .section {
+                padding: 60px 16px;
+            }
+
+            .hero {
+                min-height: 500px;
+                max-height: 700px;
+            }
+
+            .quick-add {
+                transform: translateY(0);
+                position: relative;
+                margin-top: 8px;
+                padding: 10px;
+                font-size: 10px;
+            }
+
+            .mockup-container {
+                width: 200px;
+                height: 250px;
+            }
+
+            .tshirt-mockup {
+                width: 200px;
+                height: 250px;
+            }
+
+            .design-tools {
+                right: -50px;
+            }
+
+            .tool-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-grid {
+                gap: 8px;
+            }
+
+            .product-image {
+                margin-bottom: 10px;
+            }
+
+            .product-name {
+                font-size: 11px;
+            }
+
+            .sale-badge, .new-badge {
+                font-size: 8px;
+                padding: 4px 8px;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Marquee */
+        .marquee-strip {
+            background: var(--black);
+            color: var(--white);
+            padding: 14px 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-track {
+            display: flex;
+            animation: marquee 20s linear infinite;
+        }
+
+        .marquee-item {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 0 40px;
+            flex-shrink: 0;
+        }
+
+        .marquee-item span {
+            color: var(--red);
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        Free shipping on orders over $100 &mdash; <span>Sale: Up to 40% Off</span> &mdash; Limited Time Only
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="header-left">
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav class="nav-links">
+                    <a href="#">New Arrivals</a>
+                    <a href="#">Shop All</a>
+                    <a href="#">Custom</a>
+                    <a href="#">Sets</a>
+                </nav>
+            </div>
+            <div class="logo">
+                <a href="#">
+                    OKAY, MY TURN
+                    <span class="logo-accent">Clothing Co.</span>
+                </a>
+            </div>
+            <div class="header-right">
+                <button class="header-icon" aria-label="Search"><i class="fas fa-search"></i></button>
+                <button class="header-icon" aria-label="Profile"><i class="fas fa-user"></i></button>
+                <button class="header-icon" aria-label="Cart" id="cartBtn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <span style="font-weight:900;letter-spacing:2px;font-size:16px;">OKAY, MY TURN</span>
+            <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+        </div>
+        <nav>
+            <a href="#">New Arrivals</a>
+            <a href="#">Shop All</a>
+            <a href="#">Custom T-Shirts</a>
+            <a href="#">Matching Sets</a>
+            <a href="#">Sale</a>
+            <a href="#">About</a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-lifestyle"></div>
+        <div class="hero-pattern"></div>
+        <div class="hero-image-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-tag">SS25 Collection</div>
+            <h1 class="hero-title">
+                OKAY,<br><span class="outline">MY TURN</span>
+            </h1>
+            <p class="hero-subtitle">Premium Streetwear — Designed for the Bold</p>
+            <a href="#bestsellers" class="hero-cta">
+                Shop Now <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        <div class="hero-scroll">
+            Scroll
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-strip">
+        <div class="marquee-track">
+            <div class="marquee-item"><span>★</span> Premium Heavyweight Cotton</div>
+            <div class="marquee-item"><span>★</span> Designed in LA</div>
+            <div class="marquee-item"><span>★</span> Free Returns</div>
+            <div class="marquee-item"><span>★</span> Oversized Fit</div>
+            <div class="marquee-item"><span>★</span> Limited Drops</div>
+            <div class="marquee-item"><span>★</span> Custom Available</div>
+            <div class="marquee-item"><span>★</span> Premium Heavyweight Cotton</div>
+            <div class="marquee-item"><span>★</span> Designed in LA</div>
+            <div class="marquee-item"><span>★</span> Free Returns</div>
+            <div class="marquee-item"><span>★</span> Oversized Fit</div>
+            <div class="marquee-item"><span>★</span> Limited Drops</div>
+            <div class="marquee-item"><span>★</span> Custom Available</div>
+        </div>
+    </div>
+
+    <!-- Best Sellers Section -->
+    <section class="section" id="bestsellers">
+        <div class="section-header fade-in">
+            <p class="section-tag">Most Popular</p>
+            <h2 class="section-title">Best Sellers</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="product-grid" id="productGrid">
+            <!-- Products will be injected via JS -->
+        </div>
+    </section>
+
+    <!-- Custom Section -->
+    <section class="custom-section fade-in">
+        <div class="custom-banner">
+            <div class="custom-content">
+                <p class="custom-tag">Design Your Own</p>
+                <h2 class="custom-title">Custom<br>T-Shirts</h2>
+                <p class="custom-desc">
+                    Bring your vision to life. Upload your artwork, choose your colors, 
+                    and we'll print it on our premium heavyweight blanks. No minimums.
+                </p>
+                <div class="custom-features">
+                    <div class="custom-feature">
+                        <i class="fas fa-check-circle"></i>
+                        Premium 280GSM cotton blanks
+                    </div>
+                    <div class="custom-feature">
+                        <i class="fas fa-check-circle"></i>
+                        DTG & Screen print options
+                    </div>
+                    <div class="custom-feature">
+                        <i class="fas fa-check-circle"></i>
+                        No minimum order quantity
+                    </div>
+                    <div class="custom-feature">
+                        <i class="fas fa-check-circle"></i>
+                        Ships within 5 business days
+                    </div>
+                </div>
+                <button class="custom-cta">
+                    Start Designing <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="custom-visual">
+                <div class="mockup-container">
+                    <div class="tshirt-mockup" id="tshirtMockup">
+                        <i class="fas fa-tshirt tshirt-icon"></i>
+                        <span class="mockup-text">Drop your design here</span>
+                    </div>
+                    <div class="design-tools">
+                        <div class="tool-btn" title="Upload"><i class="fas fa-upload"></i></div>
+                        <div class="tool-btn" title="Text"><i class="fas fa-font"></i></div>
+                        <div class="tool-btn" title="Shapes"><i class="fas fa-shapes"></i></div>
+                        <div class="tool-btn" title="Layers"><i class="fas fa-layer-group"></i></div>
+                    </div>
+                    <div class="color-palette">
+                        <div class="palette-color" style="background:#0a0a0a;" data-color="#0a0a0a"></div>
+                        <div class="palette-color" style="background:#ffffff;border-color:#999;" data-color="#ffffff"></div>
+                        <div class="palette-color" style="background:#e53e3e;" data-color="#e53e3e"></div>
+                        <div class="palette-color" style="background:#3b82f6;" data-color="#3b82f6"></div>
+                        <div class="palette-color" style="background:#8b5cf6;" data-color="#8b5cf6"></div>
+                        <div class="palette-color" style="background:#d4a053;" data-color="#d4a053"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Matching Sets Section -->
+    <section class="section">
+        <div class="section-header fade-in">
+            <p class="section-tag">Complete The Look</p>
+            <h2 class="section-title">Matching Sets</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="sets-grid fade-in" id="setsGrid">
+            <!-- Sets injected via JS -->
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section">
+        <div class="reviews-inner">
+            <div class="section-header fade-in">
+                <p class="section-tag">Social Proof</p>
+                <h2 class="section-title">Customer Reviews</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="reviews-slider fade-in">
+                <div class="reviews-track" id="reviewsTrack">
+                    <!-- Reviews injected via JS -->
+                </div>
+            </div>
+            <div class="review-nav">
+                <button class="review-nav-btn" id="reviewPrev"><i class="fas fa-arrow-left"></i></button>
+                <button class="review-nav-btn" id="reviewNext"><i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-strip">
+        <div class="newsletter-inner fade-in">
+            <h3 class="newsletter-title">Join the Inner Circle</h3>
+            <p class="newsletter-desc">Be the first to know about new drops, exclusive offers, and members-only discounts.</p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-footer">OKAY, MY TURN</div>
+                    <p>Premium streetwear for the modern individual. Designed for those who dare to stand out and make their mark.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                        <li><a href="#">T-Shirts</a></li>
+                        <li><a href="#">Hoodies</a></li>
+                        <li><a href="#">Trackpants</a></li>
+                        <li><a href="#">Matching Sets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Order Tracking</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2025 Okay, My Turn Clothing. All rights reserved.</p>
+                <div class="payment-methods">
+                    <div class="payment-icon"><i class="fab fa-cc-visa" style="font-size:20px;color:var(--gray-300);"></i></div>
+                    <div class="payment-icon"><i class="fab fa-cc-mastercard" style="font-size:20px;color:var(--gray-300);"></i></div>
+                    <div class="payment-icon"><i class="fab fa-cc-amex" style="font-size:20px;color:var(--gray-300);"></i></div>
+                    <div class="payment-icon"><i class="fab fa-cc-apple-pay" style="font-size:20px;color:var(--gray-300);"></i></div>
+                    <div class="payment-icon"><i class="fab fa-cc-paypal" style="font-size:20px;color:var(--gray-300);"></i></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastText">Added to cart!</span>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            { name: 'Signature Heavyweight Tee', price: 45, originalPrice: 65, sale: true, colors: ['#0a0a0a', '#ffffff', '#737373'], icon: 'fa-tshirt' },
+            { name: 'Oversized Logo Hoodie', price: 89, originalPrice: 120, sale: true, colors: ['#0a0a0a', '#404040', '#e53e3e'], icon: 'fa-shirt' },
+            { name: 'Essential Trackpants', price: 65, originalPrice: null, sale: false, isNew: true, colors: ['#0a0a0a', '#404040'], icon: 'fa-person' },
+            { name: 'Graphic Print Tee', price: 49, originalPrice: 70, sale: true, colors: ['#ffffff', '#0a0a0a'], icon: 'fa-tshirt' },
+            { name: 'Boxy Crop Hoodie', price: 79, originalPrice: null, sale: false, isNew: true, colors: ['#0a0a0a', '#e5e5e5', '#8b5cf6'], icon: 'fa-shirt' },
+            { name: 'Relaxed Fit Shorts', price: 55, originalPrice: 75, sale: true, colors: ['#0a0a0a', '#525252'], icon: 'fa-person' },
+            { name: 'Statement Back Print Tee', price: 52, originalPrice: null, sale: false, colors: ['#ffffff', '#0a0a0a', '#e53e3e'], icon: 'fa-tshirt' },
+            { name: 'Premium Zip-Up Jacket', price: 110, originalPrice: 150, sale: true, colors: ['#0a0a0a', '#171717'], icon: 'fa-vest-patches' },
+        ];
+
+        // Matching Sets Data
+        const sets = [
+            { name: 'The Monochrome Set', items: 'Tee + Trackpants', price: 95, originalPrice: 110, save: 15 },
+            { name: 'The Essentials Set', items: 'Hoodie + Trackpants', price: 135, originalPrice: 155, save: 20 },
+            { name: 'The Statement Set', items: 'Graphic Tee + Shorts', price: 89, originalPrice: 105, save: 16 },
+        ];
+
+        // Reviews Data
+        const reviews = [
+            { name: 'Marcus J.', initials: 'MJ', text: '"The heavyweight tee is absolutely insane. Best quality blank I\'ve ever worn. The fit is perfect — oversized without looking sloppy. Already ordered 3 more."', rating: 5 },
+            { name: 'Sarah K.', initials: 'SK', text: '"Matching set was fire. The trackpants are so comfortable and the quality is next level for the price. My whole friend group wants to order now."', rating: 5 },
+            { name: 'Tyler R.', initials: 'TR', text: '"Custom tee came out exactly how I wanted. Print quality is sharp and hasn\'t faded after 10+ washes. This is my go-to brand now."', rating: 5 },
+            { name: 'Aisha M.', initials: 'AM', text: '"The oversized hoodie is everything. Super thick, great construction, and the design is so clean. Shipping was fast too — got it in 3 days."', rating: 5 },
+            { name: 'Jordan L.', initials: 'JL', text: '"Been looking for a brand that does premium basics right. These guys nailed it. The attention to detail in the stitching and fabric weight is chef\'s kiss."', rating: 4 },
+            { name: 'Emma W.', initials: 'EW', text: '"Ordered the graphic print tee on sale and was blown away by the quality. The packaging was premium too. Felt like opening a luxury item. 10/10."', rating: 5 },
+        ];
+
+        // Render Products
+        const productGrid = document.getElementById('productGrid');
+        products.forEach((product, index) => {
+            const card = document.createElement('div');
+            card.className = 'product-card fade-in';
+            card.style.transitionDelay = `${index * 0.1}s`;
+
+            const badge = product.sale 
+                ? '<span class="sale-badge">Sale</span>' 
+                : product.isNew 
+                    ? '<span class="new-badge">New</span>' 
+                    : '';
+
+            const colorsHtml = product.colors.map(c => 
+                `<div class="color-dot" style="background:${c};"></div>`
+            ).join('');
+
+            const priceHtml = product.originalPrice 
+                ? `<span class="price-current">$${product.price}</span>
+                   <span class="price-original">$${product.originalPrice}</span>
+                   <span class="price-save">Save $${product.originalPrice - product.price}</span>`
+                : `<span class="price-current">$${product.price}</span>`;
+
+            card.innerHTML = `
+                <div class="product-image">
+                    ${badge}
+                    <div class="product-image-inner">
+                        <i class="fas ${product.icon} product-placeholder"></i>
+                    </div>
+                    <button class="quick-add" onclick="addToCart('${product.name}', event)">
+                        <i class="fas fa-plus"></i> Add to Cart
+                    </button>
+                </div>
+                <div class="product-colors">${colorsHtml}</div>
+                <div class="product-name">${product.name}</div>
+                <div class="product-price">${priceHtml}</div>
+            `;
+            productGrid.appendChild(card);
+        });
+
+        // Render Sets
+        const setsGrid = document.getElementById('setsGrid');
+        const setIcons = [
+            ['fa-tshirt', 'fa-person'],
+            ['fa-shirt', 'fa-person'],
+            ['fa-tshirt', 'fa-person-walking']
+        ];
+
+        sets.forEach((set, index) => {
+            const card = document.createElement('div');
+            card.className = 'set-card';
+            card.innerHTML = `
+                <div class="set-image">
+                    <div class="set-items">
+                        <i class="fas ${setIcons[index][0]}"></i>
+                        <span class="set-plus">+</span>
+                        <i class="fas ${setIcons[index][1]}"></i>
+                    </div>
+                    <div class="set-overlay">
+                        <div class="set-name">${set.name}</div>
+                        <div class="set-price">${set.items} — $${set.price} <span style="text-decoration:line-through;opacity:0.5;">$${set.originalPrice}</span></div>
+                        <div class="set-save">Save $${set.save}</div>
+                    </div>
+                </div>
+            `;
+            setsGrid.appendChild(card);
+        });
+
+        // Render Reviews
+        const reviewsTrack = document.getElementById('reviewsTrack');
+        reviews.forEach(review => {
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            const stars = Array(5).fill(0).map((_, i) => 
+                `<i class="fas fa-star" style="${i >= review.rating ? 'opacity:0.2' : ''}"></i>`
+            ).join('');
+
+            card.innerHTML = `
+                <div class="review-stars">${stars}</div>
+                <p class="review-text">${review.text}</p>
+                <div class="review-author">
+                    <div class="review-avatar">${review.initials}</div>
+                    <div>
+                        <div class="review-name">${review.name}</div>
+                        <div class="review-verified"><i class="fas fa-check-circle"></i> Verified Buyer</div>
+                    </div>
+                </div>
+            `;
+            reviewsTrack.appendChild(card);
+        });
+
+        // Reviews Slider
+        let reviewPosition = 0;
+        const reviewPrev = document.getElementById('reviewPrev');
+        const reviewNext = document.getElementById('reviewNext');
+
+        function slideReviews(direction) {
+            const track = document.getElementById('reviewsTrack');
+            const cardWidth = track.querySelector('.review-card').offsetWidth + 24;
+            const maxPosition = -(reviews.length * cardWidth - track.parentElement.offsetWidth);
+            
+            if (direction === 'next') {
+                reviewPosition = Math.max(reviewPosition - cardWidth, maxPosition);
+            } else {
+                reviewPosition = Math.min(reviewPosition + cardWidth, 0);
+            }
+            track.style.transform = `translateX(${reviewPosition}px)`;
+        }
+
+        reviewPrev.addEventListener('click', () => slideReviews('prev'));
+        reviewNext.addEventListener('click', () => slideReviews('next'));
+
+        // Touch/drag slider
+        let isDragging = false;
+        let startX = 0;
+        let currentX = 0;
+
+        reviewsTrack.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.pageX - reviewPosition;
+        });
+
+        reviewsTrack.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            currentX = e.pageX - startX;
+            const maxPos = -(reviews.length * (380 + 24) - reviewsTrack.parentElement.offsetWidth);
+            currentX = Math.max(Math.min(currentX, 0), maxPos);
+            reviewsTrack.style.transform = `translateX(${currentX}px)`;
+        });
+
+        reviewsTrack.addEventListener('mouseup', () => {
+            isDragging = false;
+            reviewPosition = currentX || reviewPosition;
+        });
+
+        reviewsTrack.addEventListener('mouseleave', () => {
+            isDragging = false;
+        });
+
+        // Touch events
+        reviewsTrack.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            startX = e.touches[0].pageX - reviewPosition;
+        });
+
+        reviewsTrack.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            currentX = e.touches[0].pageX - startX;
+            const cardW = window.innerWidth < 768 ? 324 : 404;
+            const maxPos = -(reviews.length * cardW - reviewsTrack.parentElement.offsetWidth);
+            currentX = Math.max(Math.min(currentX, 0), maxPos);
+            reviewsTrack.style.transform = `translateX(${currentX}px)`;
+        });
+
+        reviewsTrack.addEventListener('touchend', () => {
+            isDragging = false;
+            reviewPosition = currentX || reviewPosition;
+        });
+
+        // Cart functionality
+        let cartItems = 0;
+        const cartCount = document.getElementById('cartCount');
+        const toast = document.getElementById('toast');
+        const toastText = document.getElementById('toastText');
+
+        function addToCart(productName, event) {
+            event.stopPropagation();
+            cartItems++;
+            cartCount.textContent = cartItems;
+            cartCount.style.transform = 'scale(1.3)';
+            setTimeout(() => cartCount.style.transform = 'scale(1)', 200);
+
+            toastText.textContent = `${productName} added to cart!`;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Sticky header shadow
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu
+        document.getElementById('hamburger').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        document.getElementById('mobileClose').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        // Newsletter
+        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            toastText.textContent = 'Welcome to the Inner Circle! 🎉';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+            e.target.reset();
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // T-shirt mockup color change
+        document.querySelectorAll('.palette-color').forEach(colorEl => {
+            colorEl.addEventListener('click', () => {
+                const color = colorEl.dataset.color;
+                const mockup = document.getElementById('tshirtMockup');
+                mockup.style.background = color;
+                mockup.querySelector('.tshirt-icon').style.color = 
+                    color === '#ffffff' ? '#d4d4d4' : 'rgba(255,255,255,0.3)';
+                mockup.querySelector('.mockup-text').style.color = 
+                    color === '#ffffff' ? '#a3a3a3' : 'rgba(255,255,255,0.5)';
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
